@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi propio embudo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE editorial y profesional, como una web de estudio; honesta en el contenido
+   IDEA un customer journey donde la usuaria soy yo, presentado como un sitio de producto
+   PICTURE abanico de fotos de la campaña en la portada; las seis piezas en tarjetas altas; el embudo corregido como pieza central
+   COLOUR fondo blanco y gris cálido; tinta casi negra; verde bosque, rosa y terracota solo en detalles
+   TYPE Inter Tight para títulos con acentos en Instrument Serif itálica; Inter para texto
+   LAYOUT barra superior, título centrado con abanico de fotos, datos de carátula; secciones con píldora, título y tarjetas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111312);--soft:light-dark(#f4f3f0,#1a1d1b);--ink:light-dark(#141716,#eeece8);--mut:light-dark(#686d69,#a3a8a4);--line:light-dark(#e7e5e0,#2a2e2b);--card:light-dark(#ffffff,#181b19);--fg:light-dark(#2f4a3a,#9fc0a9);--forest:#2f4a3a;--rose:light-dark(#f2e2dd,#3a2c29);--terra:light-dark(#b8552f,#e58a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.04;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.8vw,56px)}
+h3{font-size:21px;letter-spacing:-.01em;margin:0 0 8px}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:64ch}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(4vw,16px)}
+.pill{display:inline-block;font:500 13px Inter,sans-serif;color:var(--mut);background:var(--soft);border-radius:99px;padding:6px 14px;margin-bottom:18px}
+.lead{font-size:19px;line-height:1.55;color:var(--mut);margin-top:18px;max-width:54ch}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end}
+.head .lead{margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:99px;font:500 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.line{border-color:var(--line);color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .row{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px)}
+.logo{font:600 16px "Inter Tight",sans-serif;letter-spacing:-.02em;flex:none;color:var(--ink);text-decoration:none}
+.logo em{font-size:19px;color:var(--fg)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}
+.links a{flex:none;text-decoration:none;color:var(--mut);font:500 14px Inter,sans-serif;padding:8px 12px;border-radius:99px;transition:background .25s,color .25s}
+.links a.on{background:var(--soft);color:var(--ink)}
+.links a.k{color:var(--terra)}
+.top .btn{min-height:38px;padding:0 16px;font-size:14px;flex:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.hero{text-align:center;padding-top:clamp(48px,7vw,96px);padding-bottom:0}
+.hero h1{font-size:clamp(52px,8.4vw,116px);letter-spacing:-.045em;line-height:.98}
+.hero h1 em{color:var(--fg);letter-spacing:-.02em}
+.hero .lead{margin:22px auto 30px;text-align:center}
+.hero .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.fan{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:56px auto 0;max-width:1100px;height:clamp(260px,34vw,420px)}
+.fan figure{margin:0;flex:1;border-radius:22px;overflow:hidden;height:78%;opacity:0;transform:translateY(30px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;box-shadow:0 30px 50px -36px rgba(0,0,0,.45)}
+.fan figure:nth-child(2),.fan figure:nth-child(4){height:90%}
+.fan figure:nth-child(3){height:100%;flex:1.25}
+.fan img{width:100%;height:100%;object-fit:cover;animation:slow 14s ease-in-out infinite alternate}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes slow{to{transform:scale(1.08)}}
+.cover{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);margin-top:56px;padding-top:28px;text-align:left}
+.cover span{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.cover b{font:500 15px Inter,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:64px;text-align:center}
+.stats b{display:block;font:500 clamp(40px,5vw,60px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.stats span{font-size:14px;color:var(--mut)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{font:500 14.5px Inter,sans-serif;padding:8px 15px;border-radius:99px;border:1px solid var(--line)}
+.words .n{background:var(--forest);border-color:var(--forest);color:#f4efe8}
+.box{background:var(--soft);border-radius:22px;padding:28px}
+.box h5{margin:0 0 14px;font:500 14px Inter,sans-serif;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
+.steps a{text-decoration:none;color:var(--ink);background:var(--soft);border-radius:18px;padding:20px;transition:transform .25s,background .25s}
+.steps a:hover{transform:translateY(-4px)}
+.steps small{display:block;color:var(--mut);font-size:13px;margin-bottom:28px}
+.steps b{font:500 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.steps a.k{background:var(--forest);color:#f4efe8}
+.steps a.k small{color:#c8d6cc}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 0}
+.chips span{font:500 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.card{background:var(--soft);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.card .t{font:500 13px Inter,sans-serif;color:var(--mut);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card .t i{width:8px;height:8px;border-radius:50%;background:var(--fg)}
+.card.cost .t i{background:var(--terra)}
+.card p{font-size:15.5px}
+.card p:last-child{margin:0}
+.card.clic{background:var(--forest);color:#eef2ee}
+.card.clic .t{color:#c8d6cc}
+.card.clic .t i{background:#e7c3bd}
+.card.clic p{color:#eef2ee}
+.vis{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bal div{border-radius:16px;padding:18px;font-size:14.5px;line-height:1.6;background:var(--card);border:1px solid var(--line)}
+.bal b{display:block;font:500 17px "Inter Tight",sans-serif;margin-bottom:6px}
+.bal .b b{color:var(--fg)}.bal .c b{color:var(--terra)}
+.beam{height:4px;border-radius:2px;background:var(--ink);margin:18px 10px 14px;animation:tilt 3.4s ease-in-out infinite alternate}
+@keyframes tilt{from{transform:rotate(1.2deg)}to{transform:rotate(-3deg)}}
+.note{font-size:14.5px;color:var(--mut);margin:0}
+.eco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.eco div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:14.5px;line-height:1.5;transition:transform .25s}
+.eco div:hover{transform:translateY(-3px)}
+.eco b{display:block;font:500 17px "Inter Tight",sans-serif;margin-bottom:4px}
+.dark{background:#141716;color:#eeece8}
+.dark .pill{background:#232725;color:#b9bdb9}
+.dark .lead{color:#a9aea9}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:6px;scrollbar-width:none}
+.piece{flex:0 0 clamp(220px,24vw,270px);scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:3/5;background:#222;transition:transform .3s}
+.piece:hover{transform:translateY(-6px)}
+.piece img{width:100%;height:100%;object-fit:cover}
+.piece .cap{position:absolute;inset:auto 0 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.piece .cap b{display:block;font:500 18px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.piece .cap span{font-size:13px;opacity:.85}
+.piece .tg{position:absolute;top:14px;left:14px;font:500 12.5px Inter,sans-serif;background:rgba(255,255,255,.92);color:#141716;border-radius:99px;padding:5px 11px}
+.piece.land{flex-basis:clamp(300px,36vw,420px);background:#fff}
+.piece.land img{object-fit:contain;padding:30px 14px 90px}
+.railnav{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.railnav button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3f3c;background:none;color:#eeece8;font-size:18px;cursor:pointer}
+.revs{margin-top:72px;border-top:1px solid #2a2e2b}
+.rev{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1.2fr) minmax(160px,220px);gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #2a2e2b}
+.rev .n{font:400 30px "Instrument Serif",serif;font-style:italic;color:#e58a62}
+.rev h3{font-size:22px;margin:0}
+.rev p{margin:0;color:#c3c8c4;font-size:15.5px}
+.rev img{border-radius:12px;transition:transform .3s}
+.rev:hover img{transform:scale(1.04)}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:40px}
+.why div{background:#1d211f;border-radius:22px;padding:28px}
+.why p{color:#c3c8c4;margin:0}
+.switch{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px}
+.switch button{font:500 14.5px Inter,sans-serif;border:0;background:none;color:var(--mut);padding:10px 20px;border-radius:99px;cursor:pointer;min-height:42px;transition:background .3s,color .3s}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:40px 0 18px}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dfn{display:grid;gap:10px;transition:opacity .28s}
+.stg{display:grid;grid-template-columns:12rem repeat(5,minmax(0,1fr));gap:18px;margin-inline:auto;border-radius:18px;padding:20px 22px;font-size:14.5px;line-height:1.45;background:var(--soft);border-left:4px solid var(--fg)}
+.stg>b{font:500 20px "Inter Tight",sans-serif;letter-spacing:-.02em;align-self:center}
+.stg small{display:block;font:500 12.5px Inter,sans-serif;color:var(--mut);margin-bottom:4px}
+.stg .c3{font-weight:600}
+.dfn .stg:nth-child(1){width:100%}.dfn .stg:nth-child(2){width:97%}.dfn .stg:nth-child(3){width:94%}.dfn .stg:nth-child(4){width:91%}.dfn .stg:nth-child(5){width:88%}
+.after .stg:nth-child(5){background:var(--forest);color:#eef2ee;border-left-color:#e7c3bd}
+.after .stg:nth-child(5) small{color:#b9c9bd}
+.before .stg{border-left-color:var(--line)}
+.before .stg.hot{border-left-color:var(--terra)}
+.before .stg.hot .c3{color:var(--terra)}
+.loop{margin:10px auto 0;width:88%;border-radius:18px;padding:16px 22px;font-size:15px;background:var(--rose);display:flex;gap:12px;align-items:center;transition:opacity .5s,transform .5s}
+.loop b{font-weight:600}
+.fine{font-size:14px;color:var(--mut);margin-top:16px;max-width:80ch}
+.pair{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:96px}
+.phone{width:min(100%,360px);aspect-ratio:4/5;margin:0 auto;border-radius:26px;position:relative;overflow:hidden;box-shadow:0 40px 60px -40px rgba(0,0,0,.5)}
+.phone>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.face{position:absolute;inset:0;padding:30px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;color:#fff;background:linear-gradient(rgba(20,23,22,.05),rgba(20,23,22,.82));transition:opacity .5s,transform .5s}
+.face .s{font-size:13px;opacity:.85}
+.face .t{font:500 28px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.face .tx{font-size:14.5px;opacity:.92}
+.face .cta{align-self:flex-start;background:#fff;color:#141716;font:600 14px Inter,sans-serif;padding:9px 16px;border-radius:99px}
+.face.old .cta{background:#b8552f;color:#fff}
+.face.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.phone .sw{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(255,255,255,.9)}
+.phone .sw button{color:#141716;font-size:13px;min-height:34px;padding:6px 12px;white-space:nowrap}
+.phone .sw button[aria-pressed=true]{background:#141716;color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:18px 0 0}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 13px Inter,sans-serif;color:var(--mut)}
+td:first-child{font-weight:600;white-space:nowrap}
+td.o{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--terra) 70%,transparent)}
+.acts6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.acts6 div{background:var(--soft);border-radius:22px;padding:26px;transition:transform .25s}
+.acts6 div:hover{transform:translateY(-4px)}
+.acts6 b{display:block;font:500 20px "Inter Tight",sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.acts6 p{font-size:15px;color:var(--mut);margin:0}
+.mood{position:relative;min-height:300px}
+.mood>svg{position:absolute;inset:0;width:100%;height:100%}
+.mood path.ln{stroke-dasharray:1400;stroke-dashoffset:1400}
+.mood.go path.ln{animation:ink 2.2s ease forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+.quote{font:400 clamp(30px,4vw,48px)/1.12 "Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.01em;max-width:24ch;margin:40px 0 0}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.concepts div{border-top:1px solid var(--ink);padding-top:18px}
+.concepts b{display:block;font:500 30px "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.concepts p{color:var(--mut);margin:0}
+footer{background:#141716;color:#a9aea9;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+footer .big{font:500 clamp(36px,5vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:#eeece8}
+footer .big em{color:#9fc0a9}
+@media(max-width:1000px){.stg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%!important}.stg>b{grid-column:1/-1}.loop{width:100%}.rev{grid-template-columns:2.4em minmax(0,1fr)}.rev p,.rev img{grid-column:2}.rev img{max-width:280px}.cover{grid-template-columns:repeat(3,minmax(0,1fr))}.eco{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:860px){.head,.pair,.vis,.why{grid-template-columns:minmax(0,1fr)}.three,.acts6,.concepts{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps a.k{grid-column:span 2}}
+@media(max-width:600px){.fan figure:nth-child(1),.fan figure:nth-child(5){display:none}.fan{height:300px;gap:10px}.cover{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.bal,.eco,.stg{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}td:first-child{white-space:normal}.top .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fan figure{opacity:1;transform:none}.mood path.ln{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="row">
+  <a class="logo" href="#inicio">Florencia <em>Sánchez</em></a>
+  <nav class="links" id="nav" aria-label="Secciones">
+    <a href="#descubrimiento">Descubrimiento</a>
+    <a href="#consideracion">Consideración</a>
+    <a href="#decision">Decisión</a>
+    <a href="#campana">Mi campaña</a>
+    <a href="#embudo" class="k">Embudo</a>
+    <a href="#fidelizacion">Fidelización</a>
+    <a href="#reflexion">Reflexión</a>
+  </nav>
+  <a class="btn dark" href="#embudo">Ver el embudo</a>
+</div></header>
+
+<main>
+<section class="band hero" id="inicio"><div class="wrap">
+  <h1>Mi propio <em>embudo</em></h1>
+  <p class="lead">Bitácora de Marketing Digital. Un cuatrimestre contado como el recorrido de una usuaria: yo.</p>
+  <div class="acts"><a class="btn dark" href="#intro">Empezar el recorrido</a><a class="btn line" href="#embudo">Ir al embudo corregido</a></div>
+  <div class="fan" aria-hidden="true">
+    <figure style="animation-delay:.05s"><img src="h-cortina.jpg" alt=""></figure>
+    <figure style="animation-delay:.15s"><img src="h-lampara.jpg" alt=""></figure>
+    <figure style="animation-delay:.25s"><img src="h-living.jpg" alt=""></figure>
+    <figure style="animation-delay:.35s"><img src="h-velas.jpg" alt=""></figure>
+    <figure style="animation-delay:.45s"><img src="h-cama.jpg" alt=""></figure>
+  </div>
+  <p class="fine" style="margin:12px auto 0;text-align:center">Fotos de producto: FIKA HOME, usadas en mi campaña.</p>
+  <div class="cover">
+    <div><span>Carrera</span><b>Diseño Gráfico</b></div>
+    <div><span>Materia</span><b>Marketing Digital</b></div>
+    <div><span>Instancia</span><b>Examen final</b></div>
+    <div><span>Docente</span><b>Brenda Daiana LARRETA</b></div>
+    <div><span>Cursada</span><b>Segundo cuatrimestre - 2026</b></div>
+    <div><span>Estudiante</span><b>Florencia SÁNCHEZ</b></div>
+  </div>
+</div></section>
+
+<section class="band" id="intro"><div class="wrap">
+  <span class="pill">Antes de empezar</span>
+  <div class="head">
+    <h2>Lo que creía que era el <em>marketing</em></h2>
+    <p class="lead">Mis palabras del primer día hablaban de lo que hace la marca. Ninguna hablaba de la persona del otro lado.</p>
+  </div>
+  <div class="vis" style="margin-top:40px">
+    <div>
+      <p>Como diseñadora, llegué pensando que el marketing pasaba "al lado" de mi trabajo: alguien define la estrategia y yo hago las piezas. Esperaba aprender a hacer piezas que funcionaran mejor en redes.</p>
+      <p>Esta bitácora está armada como un embudo de marketing donde la usuaria soy yo. No siempre entendí todo a la primera: tuve errores y frustraciones. El más importante fue en mi campaña, en algo central de la materia: el embudo. Por eso, además de contarlo, muestro cómo lo corrijo.</p>
+    </div>
+    <div class="box">
+      <h5>Mis palabras el primer día</h5>
+      <div class="words"><span>análisis</span><span>algoritmo</span><span>diferenciación</span><span>estrategia</span><span>objetivos</span><span>clientes</span><span>creatividad</span></div>
+      <h5 style="margin-top:22px">Las que agrego hoy</h5>
+      <div class="words"><span class="n">valor</span><span class="n">personas</span><span class="n">recorrido</span><span class="n">comunidad</span></div>
+    </div>
+  </div>
+  <div class="steps">
+    <a href="#descubrimiento"><small>Etapa uno</small><b>Descubrimiento</b></a>
+    <a href="#consideracion"><small>Etapa dos</small><b>Consideración</b></a>
+    <a href="#decision"><small>Etapa tres · mi campaña</small><b>Decisión</b></a>
+    <a href="#embudo"><small>Etapa cuatro · la corrección</small><b>Conversión</b></a>
+    <a href="#fidelizacion" class="k"><small>Etapa cinco</small><b>Fidelización</b></a>
+  </div>
+  <div class="stats">
+    <div><b>5</b><span>etapas del recorrido</span></div>
+    <div><b>6</b><span>piezas producidas</span></div>
+    <div><b>3</b><span>videos filmados por mí</span></div>
+    <div><b>1</b><span>embudo corregido</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="descubrimiento" style="background:var(--soft)"><div class="wrap">
+  <span class="pill" style="background:var(--bg)">Descubrimiento</span>
+  <div class="head">
+    <h2>Primero la persona, <em>después</em> el producto</h2>
+    <p class="lead">El marketing no inventa necesidades ni vende cosas: crea valor para alguien concreto.</p>
+  </div>
+  <div class="chips"><span style="background:var(--bg)">Necesidad y deseo</span><span style="background:var(--bg)">Demanda</span><span style="background:var(--bg)">Valor</span><span style="background:var(--bg)">Orientaciones de marketing</span><span style="background:var(--bg)">Segmentación</span><span style="background:var(--bg)">Target</span><span style="background:var(--bg)">Posicionamiento</span><span style="background:var(--bg)">Buyer Persona</span><span style="background:var(--bg)">Mapa de empatía</span><span style="background:var(--bg)">Misión, visión y valores</span><span style="background:var(--bg)">4P y 4C</span><span style="background:var(--bg)">Marca</span></div>
+  <div class="three">
+    <div class="card" style="background:var(--bg)"><div class="t"><i></i>Lo que aprendí</div>
+      <p>El deseo es la forma que toma una necesidad según la cultura y la personalidad, y se vuelve demanda cuando hay poder adquisitivo. El valor es una balanza entre lo que la persona recibe y lo que sacrifica.</p>
+      <p>Aprendí la diferencia entre el concepto de ventas, que parte de lo que la empresa produce, y el de marketing, que parte de las necesidades del mercado. La gente no compra taladros: compra agujeros en la pared.</p></div>
+    <div class="card cost" style="background:var(--bg)"><div class="t"><i></i>Lo que me costó</div>
+      <p>Pasar de la teoría a una marca real. En el TP1 sobre FIKA HOME la devolución me marcó que la estrategia de target diferenciada estaba incompleta, que el Buyer Persona también y que el análisis de las 4P fue superficial.</p>
+      <p>Me frustró, pero tenía razón: había armado al Buyer Persona como una descripción y no como una herramienta para decidir. En el TP2 reconstruí a Sofía desde lo psicográfico y lo digital.</p></div>
+    <div class="card clic"><div class="t"><i></i>Mi clic</div>
+      <p>La diferencia entre vender y hacer marketing me pareció obvia en la teoría. Al diseñar mi campaña descubrí que no lo era tanto.</p></div>
+  </div>
+  <div class="box" style="background:var(--bg);margin-top:14px">
+    <div class="vis" style="margin:0;align-items:center">
+      <div><h3>La balanza del valor, aplicada a Sofía</h3><p class="note">Para Sofía, mi Buyer Persona, el miedo a elegir mal pesaba más que el precio. Bajar ese costo con información también es crear valor.</p></div>
+      <div>
+        <div class="bal"><div class="b"><b>Beneficios</b>Funcional: que la cortina cubra bien.<br>Emocional: sentir la casa propia.<br>Económico: cuotas y envío.</div><div class="c"><b>Costos</b>Tangible: el precio.<br>Intangible: medir y esperar.<br>Psicológico: miedo a equivocarse.</div></div>
+        <div class="beam" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="consideracion"><div class="wrap">
+  <span class="pill">Consideración</span>
+  <div class="head">
+    <h2>De "estar en redes" a pensar un <em>ecosistema</em></h2>
+    <p class="lead">Cada canal cumple una función, todos se conectan y todo se mide.</p>
+  </div>
+  <div class="chips"><span>Ecosistema digital</span><span>Sitio web</span><span>SEO y SEM</span><span>Email marketing</span><span>Bidireccionalidad</span><span>Prosumidor</span><span>Marketing de contenidos</span><span>Social Media</span><span>Roles en Social Media</span><span>Calendario de contenidos</span><span>Contenido coyuntural y perdurable</span><span>Algoritmo de Meta</span><span>Pinterest</span></div>
+  <div class="three">
+    <div class="card"><div class="t"><i></i>Lo que aprendí</div>
+      <p>El marketing digital no es marketing tradicional en medios digitales: la comunicación es bidireccional y el usuario también produce contenido. Los activos se piensan por su función, y lo que no se mide no se puede mejorar.</p>
+      <p>Con marketing de contenidos entendí que la matriz (entretener, educar, inspirar, convencer) evita que todo sea promocional, y que de nada sirven miles de seguidores si no se genera comunidad.</p></div>
+    <div class="card cost"><div class="t"><i></i>Lo que me costó</div>
+      <p>Dejar de pensar todo desde Instagram. Mi mundo como diseñadora eran las redes, y me costó entender por qué el sitio web era el activo central y cómo se conectaban los canales. También tuve que ordenar muchos términos nuevos.</p></div>
+    <div class="card clic"><div class="t"><i></i>Mi clic</div>
+      <p>Si una marca solo manda mails para vender, la gente deja de abrirlos. En mi campaña, el último email era de recompra.</p></div>
+  </div>
+  <div class="eco" style="margin-top:14px">
+    <div><b>Sitio web</b>La landing "Tu casa, tu lugar" y la tienda.</div>
+    <div><b>Buscadores</b>Sofía googlea cómo medir una cortina: SEO.</div>
+    <div><b>Mensajería</b>WhatsApp para dudas, email para el vínculo.</div>
+    <div><b>Redes</b>Reels, carrusel y Stories en Instagram.</div>
+  </div>
+</div></section>
+
+<section class="band" id="decision" style="background:var(--soft)"><div class="wrap">
+  <span class="pill" style="background:var(--bg)">Decisión</span>
+  <div class="head">
+    <h2>Lo anoté con tres signos de <em>exclamación</em></h2>
+    <p class="lead">La conversión es que el usuario haga lo que la marca quiere que haga. Comprar es una opción, no la única.</p>
+  </div>
+  <div class="chips"><span style="background:var(--bg)">AIDA</span><span style="background:var(--bg)">Embudo de conversión</span><span style="background:var(--bg)">TOFU, MOFU, BOFU</span><span style="background:var(--bg)">Embudo de marketing</span><span style="background:var(--bg)">Conversión</span><span style="background:var(--bg)">CTA</span><span style="background:var(--bg)">Awareness, conversión, loyalty</span><span style="background:var(--bg)">Recorrido del cliente</span></div>
+  <div class="three">
+    <div class="card" style="background:var(--bg)"><div class="t"><i></i>Lo que aprendí</div>
+      <p>AIDA y el embudo de conversión terminan en la compra. El embudo de marketing suma la fidelización: el objetivo es una relación estable a largo plazo. Cada etapa tiene su propia conversión: seguir, guardar, consultar, suscribirse, participar o comprar.</p></div>
+    <div class="card" style="background:var(--bg)"><div class="t"><i></i>Lo que anoté</div>
+      <p style="font:400 22px/1.3 'Instrument Serif',serif;font-style:italic">"En vez de terminar en la conversión, termina en la fidelización!!! Clientes formen parte de nuestra comunidad."</p></div>
+    <div class="card clic"><div class="t"><i></i>Lo que me costó</div>
+      <p>Aplicarlo. Lo entendí y lo anoté, pero cuando diseñé mi propia campaña la armé entera para terminar en la venta.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="campana"><div class="wrap">
+  <span class="pill">Decisión · Mi campaña</span>
+  <div class="head">
+    <h2 style="color:#eeece8">"Tu casa, tu lugar" para <em style="color:#9fc0a9">FIKA HOME</em></h2>
+    <p class="lead">Seis piezas: cuatro videos, un carrusel y una landing. Tres videos los filmé y edité yo. La devolución me mostró que todo el recorrido terminaba llevando a la venta.</p>
+  </div>
+  <div class="rail" id="rail">
+    <figure class="piece"><img src="p-video1.jpg" alt="Fotograma del Video 1"><span class="tg">Descubrimiento</span><div class="cap"><b>No le faltan cosas</b><span>Video 1 · Reel propio</span></div></figure>
+    <figure class="piece"><img src="p-video4.jpg" alt="Fotograma del Video 4"><span class="tg">Coyuntural</span><div class="cap"><b>Noches calurosas</b><span>Video 4 · material externo</span></div></figure>
+    <figure class="piece"><img src="p-video2.jpg" alt="Fotograma del Video 2"><span class="tg">Consideración</span><div class="cap"><b>Antes de comprar cortinas</b><span>Video 2 · Reel propio</span></div></figure>
+    <figure class="piece land" style="flex-basis:clamp(220px,24vw,270px)"><img src="p-carrusel.jpg" alt="Slide del carrusel" style="padding:40px 10px 90px"><span class="tg">Coyuntural</span><div class="cap"><b>Que llueva afuera</b><span>Carrusel · El Niño</span></div></figure>
+    <figure class="piece"><img src="p-video3.jpg" alt="Fotograma del Video 3"><span class="tg">Decisión</span><div class="cap"><b>El mismo rincón, otra luz</b><span>Video 3 · Reel propio</span></div></figure>
+    <figure class="piece land"><img src="p-landing.jpg" alt="Landing Tu casa, tu lugar"><span class="tg">Decisión y conversión</span><div class="cap"><b>Tu casa, tu lugar</b><span>Landing page</span></div></figure>
+  </div>
+  <div class="railnav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+
+  <div class="revs">
+    <div class="rev"><span class="n">1</span><h3 style="color:#eeece8">La campaña se definía por la venta</h3><p>La propuesta decía "desde la inspiración hasta la compra" y el objetivo era que "lleguen a la tienda a comprar".</p><img src="tp2-p4.jpg" alt="Slide 4 del TP2"></div>
+    <div class="rev"><span class="n">2</span><h3 style="color:#eeece8">Conversión era igual a checkout</h3><p>La etapa de conversión era el checkout paso a paso, y la cadena de CTAs terminaba en "Agregar al carrito · Comprar".</p><img src="tp2-p13.jpg" alt="Slide 13 del TP2"></div>
+    <div class="rev"><span class="n">3</span><h3 style="color:#eeece8">El carrusel terminaba en un producto</h3><p>Sobre El Niño, llevaba a la landing y a un velador, cuando podía preguntar qué cosas tenés en tu casa.</p><img src="tp2-p24.jpg" alt="Slide 24 del TP2"></div>
+    <div class="rev"><span class="n">4</span><h3 style="color:#eeece8">La comunidad llegaba al final</h3><p>FIKA tiene mucha comunidad, pero en mi recorrido solo aparecía después de comprar. Y el embudo estaba explicado de varias formas distintas.</p><img src="tp2-p6.jpg" alt="Slide 6 del TP2"></div>
+  </div>
+  <div class="why">
+    <div><h3 style="color:#eeece8">Por qué pasó</h3><p>No fue por no conocer el embudo de marketing: lo tenía anotado. Al diseñar, partí de lo que la marca vende y no de lo que le pasa a Sofía. El Video 1 hablaba de combinar mejor lo que ya tenemos, y el resto del recorrido decía "comprá lo que te falta".</p></div>
+    <div><h3 style="color:#eeece8">Qué entendí</h3><p>Comprar está bien como conversión, pero no puede ser la única. Cada etapa necesita su propia acción, y la comunidad, la mayor fortaleza de la marca, tenía que estar en todo el recorrido y no solo al final.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="embudo"><div class="wrap">
+  <span class="pill">Conversión · Embudo corregido</span>
+  <div class="head">
+    <h2>Así queda el embudo de <em>"Tu casa, tu lugar"</em></h2>
+    <p class="lead">Un solo embudo, con objetivo, piezas, conversión y métrica en cada etapa. La comunidad lo atraviesa todo.</p>
+  </div>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Comparar embudo"><button id="bA" aria-pressed="false">Como estaba</button><button id="bB" aria-pressed="true">Corregido</button></div>
+    <div class="legend" id="lg"></div>
+  </div>
+  <div class="dfn after" id="fn"></div>
+  <div class="loop" id="loop"><span>↻</span><span><b>Comunidad #TuCasaTuLugar:</b> está presente en todas las etapas. Lo que comparte la comunidad vuelve a generar descubrimiento.</span></div>
+  <p class="fine">Las métricas son las que usaría para medir cada etapa, no datos reales de la marca. La compra sigue estando como una conversión posible, y la recompra aparece como consecuencia de la fidelización, no como su objetivo. Pinterest, el blog, el newsletter y el taller son propuestas nuevas, no estaban en el TP2.</p>
+
+  <div class="pair">
+    <div class="phone">
+      <img src="p-carrusel2.jpg" alt="">
+      <div class="switch sw" role="group" aria-label="Comparar slide"><button id="cA" aria-pressed="false">Como estaba</button><button id="cB" aria-pressed="true">Corregido</button></div>
+      <div class="face old hide" id="fOld"><div class="s">Último slide del carrusel</div><div class="t">Guardalo para el próximo día de lluvia.</div><div class="tx">Story: "Tocá el enlace" → landing "Más luz" → velador.</div><span class="cta">Tocá el enlace</span></div>
+      <div class="face" id="fNew"><div class="s">Último slide del carrusel</div><div class="t">¿Cuál es tu rincón para los días de lluvia?</div><div class="tx">Contanos en comentarios o compartilo con #TuCasaTuLugar.</div><span class="cta">Comentá tu rincón</span></div>
+    </div>
+    <div>
+      <span class="pill">La pieza del ejemplo</span>
+      <h2 style="font-size:clamp(28px,3.4vw,40px)">El carrusel <em>coyuntural</em></h2>
+      <p style="margin-top:18px">El cierre deja de mandar a un producto y le habla a la casa de quien lo mira. En Stories, la caja de preguntas dice: "¿Qué tenés en tu casa que te hace sentir en tu lugar?". Las respuestas se republican.</p>
+      <p>La conversión pasa a ser comentar y compartir. Se mide con comentarios, respuestas, menciones y engagement, y además la marca aprende qué valora su comunidad.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Pieza</th><th>Como estaba</th><th>Corregido</th></tr></thead>
+        <tbody>
+          <tr><td>Video 1</td><td class="o">Seguinos para ver más ideas</td><td>Mandáselo a quien se acaba de mudar</td></tr>
+          <tr><td>Video 3</td><td class="o">Encontrá la ideal en FIKA HOME</td><td>¿No sabés qué luz va en tu rincón? Escribinos y te ayudamos a elegir</td></tr>
+                    <tr><td>Video 2</td><td>Guardalo · Escribinos por WhatsApp</td><td>Se mantiene: ya aportaba valor</td></tr>
+          <tr><td>Video 4</td><td>Mandáselo a tu amigo que no duerme por el calor</td><td>Se mantiene: busca compartir</td></tr>
+          <tr><td>Emails</td><td class="o">Solo a clientas, el último de recompra</td><td>También a suscriptores de la landing, con ideas e invitaciones</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="head" style="margin-top:110px">
+    <h2>La landing, <em>corregida</em></h2>
+    <p class="lead">Su función en el embudo: ayudar a decidir y ofrecer más de una forma de convertir. No solo comprar.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Sección</th><th>Como está</th><th>Corregida</th><th>Etapa</th></tr></thead>
+    <tbody>
+      <tr><td>Pregunta inicial</td><td class="o">¿Qué le falta a tu espacio?</td><td>¿Qué querés cambiar de tu espacio? Más luz, más confort o más personalidad</td><td>Decisión</td></tr>
+      <tr><td>Consejos</td><td class="o">Al final: "Antes de comprar, mirá esto"</td><td>Suben al principio: cómo medir una cortina, qué luz va en el dormitorio. Valor primero</td><td>Decisión</td></tr>
+      <tr><td>WhatsApp</td><td class="o">Número como texto</td><td>Botón "Escribinos y te ayudamos a elegir"</td><td>Decisión</td></tr>
+      <tr><td>Productos</td><td>Ver producto, con cuotas y envío</td><td>Se mantienen: la compra es una conversión posible</td><td>Conversión</td></tr>
+      <tr><td>Comunidad</td><td class="o">No existía</td><td>Nueva sección "Sumate a la comunidad": rincones #TuCasaTuLugar, newsletter e inscripción al taller</td><td>Conversión y fidelización</td></tr>
+      <tr><td>Cierre</td><td class="o">Encontrá tu próximo cambio</td><td>Compartí tu rincón con #TuCasaTuLugar</td><td>Fidelización</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine">El newsletter de la landing es lo que permite que los emails lleguen también a quienes todavía no compraron.</p>
+
+  <div class="head" style="margin-top:110px">
+    <h2>Acciones con la <em>comunidad</em></h2>
+    <p class="lead">Propuestas mías, no acciones reales de la marca. Convierten sin pedir una compra y fortalecen el vínculo que después puede terminar en una.</p>
+  </div>
+  <div class="acts6">
+    <div><b>Rincón del mes</b><p>La comunidad sube su espacio con #TuCasaTuLugar, vota, y el elegido se publica.</p></div>
+    <div><b>La comunidad elige</b><p>Una votación en Stories para definir el próximo color de un producto.</p></div>
+    <div><b>Taller en el local</b><p>Una tarde para armar un rincón o aprender a medir cortinas.</p></div>
+    <div><b>Vivo con los fundadores</b><p>Respondiendo dudas: la historia de la marca puesta a conversar.</p></div>
+    <div><b>Beneficio por participar</b><p>Acceso anticipado a lanzamientos para quienes forman parte.</p></div>
+    <div><b>Blog y Pinterest</b><p>"¿Cómo medir una cortina?" como artículo y pin, para aparecer en Google aportando valor.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="fidelizacion" style="background:var(--soft)"><div class="wrap">
+  <span class="pill" style="background:var(--bg)">Fidelización</span>
+  <div class="head">
+    <h2>Lo que me llevo a mi <em>trabajo</em></h2>
+    <p class="lead">La fidelización también es mía: lo que queda después de la cursada.</p>
+  </div>
+  <div class="chips"><span style="background:var(--bg)">Sitio web y blog</span><span style="background:var(--bg)">Marca personal</span><span style="background:var(--bg)">LinkedIn</span><span style="background:var(--bg)">Comunidad</span></div>
+  <div class="vis" style="margin-top:32px">
+    <div style="display:grid;gap:14px">
+      <div class="card" style="background:var(--bg)"><div class="t"><i></i>Lo que aprendí</div><p>Un blog temático puede posicionar una marca en buscadores aportando respuestas, y Pinterest funciona como un buscador visual, ideal para una marca de deco. Con LinkedIn y la marca personal entendí que todo lo que aprendí sobre FIKA también aplica a mí.</p></div>
+      <div class="card cost" style="background:var(--bg)"><div class="t"><i></i>Lo que me costó</div><p>Pensarme como marca. Estoy acostumbrada a mostrar mi trabajo, no a pensar qué valor aporto antes de pedir algo.</p></div>
+      <div class="card clic"><div class="t"><i></i>Mi clic</div><p>Como diseñadora freelance trabajo con agencias de marketing. Ahora pienso mi presencia con la misma lógica que le propongo a FIKA: aportar valor y construir comunidad, no solo mostrar trabajos para que me contraten.</p></div>
+    </div>
+    <div class="box" style="background:var(--bg)">
+      <h5>Mis altas y bajas en la cursada</h5>
+      <div class="mood" id="moodbox"><svg id="mood" role="img" aria-label="Línea de cómo me sentí: curiosa al empezar, baja cuando me equivoqué en la campaña y alta al final"></svg></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="reflexion"><div class="wrap">
+  <span class="pill">Reflexión final</span>
+  <div class="head">
+    <h2>Ahora diseño <em>funciones</em>, no solo piezas</h2>
+    <p class="lead">Cada decisión de diseño es una decisión de marketing.</p>
+  </div>
+  <div class="vis" style="margin-top:40px">
+    <p>Empecé pensando que el marketing pasaba al lado del diseño. Termino entendiendo que un CTA define qué conversión busco, un formato define en qué etapa está la persona, y una pieza linda que lleva al lugar equivocado no funciona, por más buena que sea la producción.</p>
+    <p>No siempre entendí todo y me equivoqué más de una vez. La devolución del TP2 fue el momento más difícil y el más útil: me mostró la distancia entre saber la teoría y aplicarla.</p>
+  </div>
+  <p class="quote">¿Qué quiero que la persona haga después de ver esto, y le sirve a ella también?</p>
+  <div class="concepts">
+    <div><b>Valor</b><p>La marca da algo antes de pedir algo.</p></div>
+    <div><b>Conversión</b><p>Es lo que la marca quiere que el usuario haga, y no siempre es comprar.</p></div>
+    <div><b>Comunidad</b><p>No es el final del embudo: lo atraviesa y lo vuelve a empezar.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div class="big">Mi propio <em>embudo</em></div>
+  <div>Bitácora de Marketing Digital · Examen final<br>Florencia SÁNCHEZ · Diseño Gráfico · 2026</div>
+</div></footer>
+
+<script>
+{
+const st=['Descubrimiento','Consideración','Decisión','Conversión','Fidelización'];
+const F={
+  before:[['Que conozca FIKA','Scrollea Reels sin buscar nada','Video 1 · Video 4','Seguinos · Mandáselo a alguien','Alcance, visitas al perfil, seguidores'],
+  ['Que confíe en sus ideas','Quiere cambiar algo, pero duda','Video 2 · Carrusel · Story "¿Qué sentís que le falta a tu espacio?"','Guardalo · Tocá el enlace','Guardados, respuestas, consultas'],
+  ['Que elija qué cambiar','Sabe qué quiere y compara','Video 3 · Landing "¿Qué le falta a tu espacio?"','Encontrá la ideal · Link en bio','Visitas a la landing, clics a productos'],
+  ['Que compre','Quiere comprar fácil','Landing → tienda','Ver producto · Agregar al carrito','Carrito, checkout, compras'],
+  ['Que vuelva y la recomiende','Ya compró','3 emails, solo a clientas','Compartí tu rincón · Ver combinaciones','Aperturas, recompras, menciones']],
+  after:[['Que descubra FIKA y la asocie con ideas simples para su casa','Scrollea Reels sin buscar nada','Video 1 · Video 4 coyuntural · Reels, Explorar y Pinterest','Compartir y seguir: "Mandáselo a quien se acaba de mudar"','Alcance, reproducciones, compartidos, seguidores nuevos'],
+  ['Que confíe en FIKA como referente útil','Quiere cambiar algo, pero teme elegir mal','Video 2 · Carrusel coyuntural · Story "¿Qué tenés en tu casa que te hace sentir en tu lugar?" · Consejos como blog (SEO)','Guardar y comentar: "¿Cuál es tu rincón para los días de lluvia?"','Guardados, comentarios, respuestas, engagement'],
+  ['Que resuelva sus dudas y elija qué cambiar','Sabe qué quiere mejorar y compara','Video 3 · Landing: consejos e ideas por necesidad · WhatsApp','Consultar: "Escribinos y te ayudamos a elegir"','CTR al link de la bio, visitas a la landing, consultas por WhatsApp'],
+  ['Que haga una acción concreta','Ya decidió qué quiere','Landing: "Sumate a la comunidad" (newsletter y taller) · tienda','Suscribirse, inscribirse al taller o comprar','Suscripciones, inscripciones, tasa de conversión, ventas'],
+  ['Que se sienta parte y recomiende','Ya interactuó o compró','Emails a quienes se suscribieron o compraron · Rincón del mes · votaciones · taller','Participar: "Compartí tu rincón con #TuCasaTuLugar"','Contenido de la comunidad, menciones, aperturas, recompra']]
+};
+const hd=['Objetivo','Sofía','Piezas y canales','Conversión','Cómo se mide'];
+const fn=document.getElementById('fn'),loop=document.getElementById('loop'),lg=document.getElementById('lg');
+const render=k=>{
+  fn.className='dfn '+k;
+  fn.innerHTML=F[k].map((r,i)=>`<div class="stg${k==='before'&&i>=2?' hot':''}"><b>${st[i]}</b>${r.map((c,j)=>`<div class="c${j}"><small>${hd[j]}</small>${c}</div>`).join('')}</div>`).join('');
+  lg.innerHTML=k==='before'?'<span><i style="background:var(--terra)"></i>Etapas que empujaban a la venta</span>':'<span><i style="background:var(--fg)"></i>Cada etapa con su propia conversión</span><span><i style="background:#e7c3bd"></i>Comunidad en todo el recorrido</span>';
+};
+render('after');
+const bA=document.getElementById('bA'),bB=document.getElementById('bB');
+const setF=k=>{bA.setAttribute('aria-pressed',k==='before');bB.setAttribute('aria-pressed',k==='after');fn.style.opacity='0';setTimeout(()=>{render(k);fn.style.opacity='1';loop.style.opacity=k==='before'?'.25':'1';loop.style.transform=k==='before'?'scale(.97)':'none'},280)};
+bA.addEventListener('click',()=>setF('before'));bB.addEventListener('click',()=>setF('after'));
+
+const cA=document.getElementById('cA'),cB=document.getElementById('cB'),fo=document.getElementById('fOld'),fw=document.getElementById('fNew');
+const setC=o=>{cA.setAttribute('aria-pressed',o);cB.setAttribute('aria-pressed',!o);fo.classList.toggle('hide',!o);fw.classList.toggle('hide',o)};
+cA.addEventListener('click',()=>setC(true));cB.addEventListener('click',()=>setC(false));
+
+const rail=document.getElementById('rail');
+const step=d=>{const c=rail.querySelector('.piece');rail.scrollBy({left:d*(c.offsetWidth+14),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));
+
+const m=document.getElementById('mood'),mb=document.getElementById('moodbox');
+const pts=[['Inicio','curiosa',.5],['Descubr.','me ordeno',.72],['Consider.','me cuesta',.45],['Campaña','me equivoco',.2],['Corrección','entiendo',.66],['Hoy','lo aplico',.9]];
+const drawM=()=>{
+  const W=m.clientWidth,H=m.clientHeight,l=16,r=16,t=34,b=58,ink=getComputedStyle(document.body).color;
+  const x=i=>l+(W-l-r)*i/(pts.length-1),y=v=>t+(H-t-b)*(1-v);
+  let out=`<line x1="${l}" x2="${W-r}" y1="${H-b}" y2="${H-b}" stroke="${ink}" stroke-opacity=".12"/>`;
+  out+=`<path class="ln" d="${pts.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p[2])).join(' ')}" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{const lo=i===3,anc=i===0?'start':i===pts.length-1?'end':'middle';
+    out+=`<circle cx="${x(i)}" cy="${y(p[2])}" r="${lo?7:4.5}" fill="${lo?'var(--terra)':'var(--fg)'}"/>`;
+    const nb=[pts[i-1],pts[i+1]].filter(Boolean).map(q=>q[2]),below=p[2]<Math.min(...nb);
+    out+=`<text x="${x(i)}" y="${below?y(p[2])+24:y(p[2])-13}" text-anchor="${anc}" font-family="Inter" font-size="13" font-weight="500" fill="${lo?'var(--terra)':ink}">${p[1]}</text>`;
+    if(W>=420||i%2===0)out+=`<text x="${x(i)}" y="${H-b+22}" text-anchor="${anc}" font-family="Inter" font-size="13" fill="${ink}" fill-opacity=".55">${p[0]}</text>`});
+  m.innerHTML=out;
+};
+const ro2=new ResizeObserver(drawM);ro2.observe(m);
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mb.classList.add('go');io2.disconnect()}}),{threshold:.4});io2.observe(mb);
+
+const secs=[...document.querySelectorAll('main section')],links=[...document.querySelectorAll('#nav a')],nav=document.getElementById('nav');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='inicio'?'intro':e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(x=>io.observe(x));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,button'))return;
+  if(!['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))return;
+  e.preventDefault();
+  const y=window.scrollY+80;let cur=0;secs.forEach((x,i)=>{if(x.offsetTop<=y)cur=i});
+  const fwd=e.key==='ArrowRight'||e.key==='PageDown';
+  const nx=fwd?Math.min(secs.length-1,cur+1):Math.max(0,(y-secs[cur].offsetTop>90?cur:cur-1));
+  window.scrollTo({top:secs[nx].offsetTop-62,behavior:'smooth'});
+});
+}
+</script>
+</body>
+</html>
